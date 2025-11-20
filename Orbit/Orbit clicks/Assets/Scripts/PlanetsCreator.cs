@@ -1,32 +1,37 @@
 using SplineMesh;
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
-public static class PlanetsCreator 
+public static class PlanetsCreator
 {
-    public static Queue<Planet> Create(Spline spline, Planet planet, int count)
+    public static Planet[] Create(Spline spline, Planet planet, int count)
     {
-        Queue<Planet> planets = new Queue<Planet>();
+        Planet[] planets = new Planet[count];
 
-        int j = 0;
+        int planetDistributionIndex = 0;
+
+        int forvardOffset = Mathf.CeilToInt((float)count / 2);
+        int backOffset = forvardOffset - 1;
 
         for (int i = 0; i < count; i++)
         {
             if (i > 0)
             {
-                if (j >= count / 2)
-                    j -= 2;
+                if (planetDistributionIndex >= forvardOffset)
+                {
+                    planetDistributionIndex -= backOffset;
+                }
                 else
-                    j += 3;
+                {
+                    planetDistributionIndex += forvardOffset;
+                }
             }
 
-            float positionOnCurve = Mathf.Lerp(0f, (float)spline.nodes.Count - 1, (float)j / (float)count);
+            float positionOnCurve = Mathf.Lerp(0f, (float)spline.nodes.Count - 1, (float)planetDistributionIndex / (float)count);
 
             Vector3 planetPos = spline.GetSample(positionOnCurve).location;
 
-            planets.Enqueue( MonoBehaviour.Instantiate(planet, planetPos, Quaternion.identity, spline.transform)
-                .SetStartPos(positionOnCurve));
+            planets[i] = MonoBehaviour.Instantiate(planet, planetPos, Quaternion.identity, spline.transform)
+                .SetStartPos(positionOnCurve);
         }
 
         return planets;

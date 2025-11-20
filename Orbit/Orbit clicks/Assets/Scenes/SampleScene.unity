@@ -782,13 +782,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 963194225}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 1, z: -10}
+  m_LocalRotation: {x: 0.05262517, y: -0.08140083, z: -0.004304039, w: 0.9952819}
+  m_LocalPosition: {x: 1.18, y: 2.69, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 5.973, y: -9.403, z: -0.987}
 --- !u!1 &976025931
 GameObject:
   m_ObjectHideFlags: 0
@@ -857,7 +857,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _referencePlanet: {fileID: 3263277032108785227, guid: c0f5862b8e3c12441b21efabd5b8d3cf, type: 3}
   _speed: 0.001
-  maxCountOfPlanets: 6
+  _maxCountOfPlanets: 10
 --- !u!114 &1029867539
 MonoBehaviour:
   m_ObjectHideFlags: 0

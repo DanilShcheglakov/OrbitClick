@@ -1,48 +1,48 @@
 using SplineMesh;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class Orbit : MonoBehaviour
 {
     [SerializeField] private Planet _referencePlanet;
     [SerializeField] private float _speed;
-    [SerializeField] private int maxCountOfPlanets = 6;
+    [SerializeField] private int _maxCountOfPlanets = 6;
 
-    private Planet[] _planets;
+    private Planet[]  _planets;
+    private Queue<Planet> _enabllePlanets;
+    private Queue<Planet> _disablePlanets;
+
     private Spline _spline;
-
 
     private void Start()
     {
+        _enabllePlanets = new Queue<Planet>();
+        _disablePlanets = new Queue<Planet>();  
+
         _spline = GetComponent<Spline>();
-        _planets = new Planet[maxCountOfPlanets];
+        _planets = PlanetsCreator.Create(_spline, _referencePlanet, _maxCountOfPlanets);
 
-        int planetDistributionIndex = 0;
-
-        int forvardOffset = _planets.Length / 2;
-        int bavkOffset = forvardOffset - 1;
-
-        for (int i = 0; i < _planets.Length; i++)
-        {
-            if (i > 0)
-            {
-                if (planetDistributionIndex >= forvardOffset)
-                    planetDistributionIndex -= bavkOffset;
-                else
-                    planetDistributionIndex += forvardOffset;
-            }
-
-            float positionOnCurve = Mathf.Lerp(0f, (float)_spline.nodes.Count - 1, (float)planetDistributionIndex / (float)_planets.Length);
-
-            Vector3 planetPos = _spline.GetSample(positionOnCurve).location;
-
-            _planets[i] = Instantiate(_referencePlanet, planetPos, Quaternion.identity).SetStartPos(positionOnCurve);
-            _planets[i].gameObject.SetActive(false);
-
-            Debug.Log($"J={planetDistributionIndex}");
-        }
+        foreach (var planet in _planets)        
+            _disablePlanets.Enqueue(planet.Deactivate());        
     }
 
     private void Update()
+    {
+        Move();
+
+        if (Input.GetKeyDown(KeyCode.Space))
+        {
+            OpenPlanet();
+        }
+    }
+
+    private void OpenPlanet()
+    {
+        if (_disablePlanets.Count>0)        
+        _enabllePlanets.Enqueue(_disablePlanets.Dequeue().Activate());        
+    }
+
+    private void Move()
     {
         foreach (var planet in _planets)
         {

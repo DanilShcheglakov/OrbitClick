@@ -33,4 +33,16 @@ public class Planet : MonoBehaviour
         onOrbitPosition = _currentPosition;
         return this;    
     }
+
+    public Planet Activate()
+    {
+        gameObject.SetActive(true);
+        return this;
+    }
+
+    public Planet Deactivate() 
+    {
+        gameObject.SetActive(false);
+        return this;
+    }
 }
